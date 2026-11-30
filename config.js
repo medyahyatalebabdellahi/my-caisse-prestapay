@@ -1,6 +1,6 @@
 /* =========================================================
    MY CAISSE PRESTAPAY — Configuration File
-   Version: 2.4.0
+   Version: 2.4.1
    Author: YAHYA TALEB ABDELLAHI
    ========================================================= */
 
@@ -30,8 +30,25 @@ const CONFIG = {
     ],
 
     APP_NAME:    "My Caisse Prestapay",
-    APP_VERSION: "2.4.0",
+    APP_VERSION: "2.4.1",
     APP_AUTHOR:  "YAHYA TALEB ABDELLAHI",
     CURRENCY:    "MRU",
-    SESSION_KEY: "mycaisse_session_v2"
+    SESSION_KEY: "mycaisse_session_v2",
+
+    /* =========================================================
+       PROTECTION DES DONNÉES EXISTANTES
+       Ne jamais supprimer les clés localStorage suivantes :
+       - mycaisse_data_v3          (mouvements + catégories + types)
+       - mycaisse_opening_balance  (solde début)
+       - mycaisse_session_v2       (session utilisateur)
+       - mycaisse_token            (token API)
+       - mycaisse_remember_user    (utilisateur mémorisé)
+       ========================================================= */
+    STORAGE_KEYS: {
+        DATA:            "mycaisse_data_v3",
+        OPENING_BALANCE: "mycaisse_opening_balance",
+        SESSION:         "mycaisse_session_v2",
+        TOKEN:           "mycaisse_token",
+        REMEMBER_USER:   "mycaisse_remember_user"
+    }
 };
