@@ -6,7 +6,7 @@
 
 const CONFIG = {
 
-    LOCAL_MODE: true,
+    LOCAL_MODE: false,
 
     API_URL: "https://script.google.com/macros/s/AKfycbwOPdEUPjqaCGmO6wCy2rSC_JwqKd2qrN6pG41hpPtjwM0j6Eb3g0NBpAxhOx84iP9A/exec",
 
@@ -33,22 +33,6 @@ const CONFIG = {
     APP_VERSION: "2.4.1",
     APP_AUTHOR:  "YAHYA TALEB ABDELLAHI",
     CURRENCY:    "MRU",
-    SESSION_KEY: "mycaisse_session_v2",
+    SESSION_KEY: "mycaisse_session_v2"
 
-    /* =========================================================
-       PROTECTION DES DONNÉES EXISTANTES
-       Ne jamais supprimer les clés localStorage suivantes :
-       - mycaisse_data_v3          (mouvements + catégories + types)
-       - mycaisse_opening_balance  (solde début)
-       - mycaisse_session_v2       (session utilisateur)
-       - mycaisse_token            (token API)
-       - mycaisse_remember_user    (utilisateur mémorisé)
-       ========================================================= */
-    STORAGE_KEYS: {
-        DATA:            "mycaisse_data_v3",
-        OPENING_BALANCE: "mycaisse_opening_balance",
-        SESSION:         "mycaisse_session_v2",
-        TOKEN:           "mycaisse_token",
-        REMEMBER_USER:   "mycaisse_remember_user"
-    }
 };
