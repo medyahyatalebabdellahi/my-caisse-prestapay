@@ -111,7 +111,6 @@ const LocalDB = {
     },
     addMovement(m) {
         const d = this._load();
-        // ✅ Unique ID: timestamp + random (prevents duplicates)
         m.id = Date.now() + '_' + Math.random().toString(36).slice(2, 8);
         d.movements.push(m);
         this._save();
@@ -128,7 +127,6 @@ const LocalDB = {
         this._save();
     },
     deleteAllMovements() { const d = this._load(); d.movements = []; this._save(); },
-    /* ✅ Fix duplicate IDs (one-time migration) */
     migrateIds() {
         const d = this._load();
         const seen = new Set();
@@ -272,7 +270,6 @@ async function refreshMovements() {
         running += Number(m.recette||0) - Number(m.depense||0) - Number(m.frais||0);
         const tr = document.createElement('tr');
         tr.className = m.recette > 0 ? 'recette' : 'depense';
-        // ✅ Store the FULL movement as JSON in data-mvt (100% reliable)
         const mvtJson = encodeURIComponent(JSON.stringify(m));
         tr.innerHTML = `
             <td>${fmtDate(m.date)}</td>
@@ -343,16 +340,13 @@ async function saveMovement() {
     clearForm(); refreshMovements();
 }
 
-/* ✅ Edit Movement — Uses the exact movement data from the clicked button */
 async function editMovement(id, mvtJson) {
-    // Toggle: click again on same ✏️ to cancel
     if (CURRENT_EDIT_ID === id) {
         clearForm();
         toast('❌ Modification annulée', 'warn');
         return;
     }
 
-    // ✅ Get movement directly from button data (100% accurate)
     let m = null;
     if (mvtJson) {
         try {
@@ -361,7 +355,6 @@ async function editMovement(id, mvtJson) {
             console.warn('Failed to parse mvt JSON:', e);
         }
     }
-    // Fallback: search by id
     if (!m) {
         const res = await apiCall('getMovements');
         m = (res.movements || []).find(x => String(x.id) === String(id));
@@ -391,7 +384,6 @@ async function editMovement(id, mvtJson) {
     for (let i = 0; i < typeSel.options.length; i++)
         if (typeSel.options[i].dataset.name === m.type) typeSel.selectedIndex = i;
 
-    // Switch to orange edit mode
     document.getElementById('formTitle').textContent = '✏️ Modifier le Mouvement';
     document.getElementById('formTitle').style.background = 'linear-gradient(135deg,#F59E0B,#D97706)';
     document.getElementById('formTitle').style.color = '#fff';
@@ -1347,7 +1339,6 @@ async function exportBackupJSON() {
    BIND ALL EVENTS
    ========================================================= */
 function bindAllEvents() {
-    // Main tabs
     document.querySelectorAll('.tab').forEach(tab => {
         if (!tab.dataset.tab) return;
         tab.addEventListener('click', () => {
@@ -1377,7 +1368,6 @@ function bindAllEvents() {
         if (e.target.files[0]) handleUpload(e.target.files[0]);
     });
 
-    // ✅ Movement actions (edit/delete) — uses data-mvt for exact match
     document.getElementById('movTbody')?.addEventListener('click', async (e) => {
         const editId = e.target.dataset.edit;
         const mvtJson = e.target.dataset.mvt;
@@ -1411,7 +1401,6 @@ function bindAllEvents() {
         }
     });
 
-    // Users
     document.getElementById('usersTbody')?.addEventListener('click', async (e) => {
         const editId = e.target.dataset.editUser;
         const delId = e.target.dataset.delUser;
@@ -1451,12 +1440,10 @@ function bindAllEvents() {
     document.getElementById('btnRecalcBalance')?.addEventListener('click', recalcBalanceGlobal);
     document.getElementById('btnExportBackup')?.addEventListener('click', exportBackupJSON);
 
-    // Export modal
     document.getElementById('btnOpenExportModal')?.addEventListener('click', openExportModal);
     document.getElementById('exportModalClose')?.addEventListener('click', () =>
         document.getElementById('exportModal').classList.remove('open'));
 
-    // Export internal tabs
     document.querySelectorAll('[data-extab]').forEach(tab => {
         tab.addEventListener('click', () => {
             document.querySelectorAll('[data-extab]').forEach(t => t.classList.remove('active'));
@@ -1467,7 +1454,6 @@ function bindAllEvents() {
         });
     });
 
-    // Export by category
     document.querySelectorAll('[data-excat]').forEach(b => b.addEventListener('click', async () => {
         const from = document.getElementById('expCatFrom').value || null;
         const to = document.getElementById('expCatTo').value || null;
@@ -1487,7 +1473,6 @@ function bindAllEvents() {
         document.getElementById('exportModal').classList.remove('open');
     }));
 
-    // Export by movement
     document.querySelectorAll('[data-exmvt]').forEach(b => b.addEventListener('click', async () => {
         const from = document.getElementById('expMvtFrom').value || null;
         const to = document.getElementById('expMvtTo').value || null;
@@ -1508,7 +1493,6 @@ function bindAllEvents() {
         document.getElementById('exportModal').classList.remove('open');
     }));
 
-    // Logout
     document.getElementById('btnLogout')?.addEventListener('click', () => {
         if (confirm('Se déconnecter ?')) {
             localStorage.removeItem(CONFIG.SESSION_KEY);
@@ -1526,7 +1510,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     renderHeader();
     clearForm();
 
-    // ✅ Fix duplicate IDs (one-time migration)
     if (CONFIG.LOCAL_MODE) {
         try {
             const migrated = LocalDB.migrateIds();
